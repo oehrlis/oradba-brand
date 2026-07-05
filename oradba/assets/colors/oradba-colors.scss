@@ -1,0 +1,76 @@
+// OraDBA Brand Colors — SCSS variables
+// Source: ai-toolkit/shared/brand/oradba/assets/colors/oradba-colors.scss
+// Derived from oradba-rss-logo.png color palette (144x144 RGBA PNG pixel analysis).
+// Mirror of oradba-colors.css — use in Sass/SCSS build pipelines.
+// Copyright (c) OraDBA — oradba.ch
+
+// ---------------------------------------------------------------------------
+// Core brand
+// ---------------------------------------------------------------------------
+$oradba-bg-dark:   #1E3446;
+$oradba-bg-mid:    #3D6B8A;
+$oradba-ice-light: #A8C8D8;
+$oradba-white:     #F0F5F8;
+
+// ---------------------------------------------------------------------------
+// Dark mode surfaces
+// ---------------------------------------------------------------------------
+$oradba-surface-dark: #1A2D3F;
+$oradba-surface-mid:  #16263A;
+
+// ---------------------------------------------------------------------------
+// Cylinder ring tones
+// ---------------------------------------------------------------------------
+$oradba-ring-light: #82AAC3;
+$oradba-ring-mid:   #6496B4;
+$oradba-ring-dark:  #5082A0;
+
+// ---------------------------------------------------------------------------
+// Semantic (non-brand, compatible with brand palette)
+// ---------------------------------------------------------------------------
+$oradba-success:  #00885A;
+$oradba-warning:  #EF6C00;
+$oradba-critical: #C62828;
+$oradba-muted:    #A0B9C8;
+
+// ---------------------------------------------------------------------------
+// Map variable — for iteration, design-token export, and theme overrides
+// ---------------------------------------------------------------------------
+$oradba-palette: (
+  // Core brand
+  "bg-dark":      $oradba-bg-dark,
+  "bg-mid":       $oradba-bg-mid,
+  "ice-light":    $oradba-ice-light,
+  "white":        $oradba-white,
+  // Surfaces
+  "surface-dark": $oradba-surface-dark,
+  "surface-mid":  $oradba-surface-mid,
+  // Ring tones
+  "ring-light":   $oradba-ring-light,
+  "ring-mid":     $oradba-ring-mid,
+  "ring-dark":    $oradba-ring-dark,
+  // Semantic
+  "success":      $oradba-success,
+  "warning":      $oradba-warning,
+  "critical":     $oradba-critical,
+  "muted":        $oradba-muted,
+);
+
+// ---------------------------------------------------------------------------
+// MkDocs Material theme variable overrides (include in your extra.css build)
+// ---------------------------------------------------------------------------
+:root {
+  --md-primary-fg-color:        #{$oradba-bg-mid};
+  --md-primary-fg-color--light: #{$oradba-ice-light};
+  --md-primary-fg-color--dark:  #{$oradba-bg-dark};
+  --md-accent-fg-color:         #{$oradba-bg-mid};
+  --md-primary-bg-color:        #{$oradba-white};
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        #{$oradba-ice-light};
+  --md-primary-fg-color--light: #C8DDE8;
+  --md-primary-fg-color--dark:  #{$oradba-bg-mid};
+  --md-accent-fg-color:         #{$oradba-ice-light};
+  --md-default-bg-color:        #{$oradba-surface-dark};
+}

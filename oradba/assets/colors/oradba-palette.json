@@ -1,0 +1,97 @@
+{
+  "$schema": "https://oradba.ch/brand/palette-schema.json",
+  "name": "OraDBA Brand Palette",
+  "source": "ai-toolkit/shared/brand/oradba/assets/colors/oradba-palette.json",
+  "origin": "Derived from oradba-rss-logo.png pixel analysis",
+  "tokens": {
+    "bg_dark": {
+      "hex": "#1E3446",
+      "rgb": [30, 52, 70],
+      "name": "Dark Slate Blue",
+      "usage": "Header, OG image background, primary dark surface"
+    },
+    "bg_mid": {
+      "hex": "#3D6B8A",
+      "rgb": [61, 107, 138],
+      "name": "Warm Steel Blue",
+      "usage": "Primary accent, links, cylinder body, code block border"
+    },
+    "ice_light": {
+      "hex": "#A8C8D8",
+      "rgb": [168, 200, 216],
+      "name": "Ice Blue",
+      "usage": "Light accent, dark-mode primary, cylinder top face"
+    },
+    "white": {
+      "hex": "#F0F5F8",
+      "rgb": [240, 245, 248],
+      "name": "Near White",
+      "usage": "Text on dark bg, light surface background"
+    },
+    "surface_dark": {
+      "hex": "#1A2D3F",
+      "rgb": [26, 45, 63],
+      "name": "Dark Surface",
+      "usage": "Dark mode page background (MkDocs slate scheme)"
+    },
+    "surface_mid": {
+      "hex": "#16263A",
+      "rgb": [22, 38, 58],
+      "name": "Mid Surface",
+      "usage": "OG image gradient strip, secondary dark surface"
+    },
+    "ring_light": {
+      "hex": "#82AAC3",
+      "rgb": [130, 170, 195],
+      "name": "Ring Light",
+      "usage": "Cylinder ring highlight 1 (topmost)"
+    },
+    "ring_mid": {
+      "hex": "#6496B4",
+      "rgb": [100, 150, 180],
+      "name": "Ring Mid",
+      "usage": "Cylinder ring highlight 2"
+    },
+    "ring_dark": {
+      "hex": "#5082A0",
+      "rgb": [80, 130, 160],
+      "name": "Ring Dark",
+      "usage": "Cylinder ring highlight 3 / bottom rim"
+    },
+    "success": {
+      "hex": "#00885A",
+      "rgb": [0, 136, 90],
+      "name": "Success",
+      "usage": "Semantic: safe, compliant, positive outcome (non-brand)"
+    },
+    "warning": {
+      "hex": "#EF6C00",
+      "rgb": [239, 108, 0],
+      "name": "Warning",
+      "usage": "Semantic: elevated risk, medium-high severity (non-brand)"
+    },
+    "critical": {
+      "hex": "#C62828",
+      "rgb": [198, 40, 40],
+      "name": "Critical",
+      "usage": "Semantic: critical risk, breach, severe finding (non-brand)"
+    },
+    "muted": {
+      "hex": "#A0B9C8",
+      "rgb": [160, 185, 200],
+      "name": "Muted",
+      "usage": "Secondary text, captions, timestamps"
+    }
+  },
+  "contrast": {
+    "safe": [
+      {"fg": "#FFFFFF", "bg": "#1E3446"},
+      {"fg": "#FFFFFF", "bg": "#3D6B8A"},
+      {"fg": "#000000", "bg": "#A8C8D8"},
+      {"fg": "#000000", "bg": "#F0F5F8"}
+    ],
+    "avoid": [
+      {"fg": "#FFFFFF", "bg": "#A8C8D8", "reason": "too low contrast"}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+/* OraDBA Brand Colors — standalone CSS custom properties
+   Source: ai-toolkit/shared/brand/oradba/assets/colors/oradba-colors.css
+   Derived from oradba-rss-logo.png color palette (144x144 RGBA PNG pixel analysis).
+   Copyright (c) OraDBA — oradba.ch
+*/
+
+:root {
+  /* Core brand */
+  --oradba-bg-dark:   #1E3446;
+  --oradba-bg-mid:    #3D6B8A;
+  --oradba-ice-light: #A8C8D8;
+  --oradba-white:     #F0F5F8;
+
+  /* Dark mode surface */
+  --oradba-surface-dark: #1A2D3F;
+  --oradba-surface-mid:  #16263A;
+
+  /* Cylinder ring tones */
+  --oradba-ring-light: #82AAC3;
+  --oradba-ring-mid:   #6496B4;
+  --oradba-ring-dark:  #5082A0;
+
+  /* Semantic (non-brand, compatible) */
+  --oradba-success:  #00885A;
+  --oradba-warning:  #EF6C00;
+  --oradba-critical: #C62828;
+  --oradba-muted:    #A0B9C8;
+
+  /* MkDocs Material mappings */
+  --md-primary-fg-color:        var(--oradba-bg-mid);
+  --md-primary-fg-color--light: var(--oradba-ice-light);
+  --md-primary-fg-color--dark:  var(--oradba-bg-dark);
+  --md-accent-fg-color:         var(--oradba-bg-mid);
+  --md-primary-bg-color:        var(--oradba-white);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        var(--oradba-ice-light);
+  --md-primary-fg-color--light: #C8DDE8;
+  --md-primary-fg-color--dark:  var(--oradba-bg-mid);
+  --md-accent-fg-color:         var(--oradba-ice-light);
+  --md-default-bg-color:        var(--oradba-surface-dark);
+}

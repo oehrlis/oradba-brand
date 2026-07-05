@@ -1,0 +1,51 @@
+<!-- OraDBA Logo — Icon variant, transparent background
+     viewBox: 0 0 144 144
+     Source: ai-toolkit/shared/brand/oradba/assets/logo/oradba-logo-icon.svg
+     Cylinder and text on transparent background. Suitable for embedding
+     where the background color is provided by the container.
+     Note: text elements not converted to paths. For production logos
+     (print, embroidery, large-format), outline text in Inkscape or Affinity Designer.
+     Copyright (c) OraDBA — oradba.ch
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs>
+    <!-- Clip ring lines to the cylinder body rectangle -->
+    <clipPath id="cyl-clip-icon">
+      <rect x="27" y="28" width="90" height="65"/>
+    </clipPath>
+  </defs>
+
+  <!-- Cylinder body (shifted up slightly to fill more space on transparent bg) -->
+  <rect x="27" y="28" width="90" height="65" fill="#3D6B8A"/>
+
+  <!-- Ring lines clipped to cylinder body -->
+  <g clip-path="url(#cyl-clip-icon)">
+    <!-- Ring 1 -->
+    <ellipse cx="72" cy="43" rx="44" ry="5" fill="none" stroke="#82AAC3" stroke-width="1.5"/>
+    <!-- Ring 2 -->
+    <ellipse cx="72" cy="58" rx="44" ry="5" fill="none" stroke="#6496B4" stroke-width="1.5"/>
+    <!-- Ring 3 -->
+    <ellipse cx="72" cy="75" rx="44" ry="5" fill="none" stroke="#5082A0" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom rim ellipse -->
+  <ellipse cx="72" cy="93" rx="45" ry="8" fill="#2D5270" stroke="#5082A0" stroke-width="1.5"/>
+
+  <!-- Cylinder top ellipse (drawn on top) -->
+  <ellipse cx="72" cy="28" rx="45" ry="8" fill="#A8C8D8" stroke="#D0E5EE" stroke-width="1.5"/>
+
+  <!-- Text: OraDBA -->
+  <text x="72" y="117"
+        font-family="Arial, Helvetica, sans-serif"
+        font-weight="bold"
+        font-size="18"
+        text-anchor="middle"
+        fill="#1E3446">OraDBA</text>
+
+  <!-- Text: oracle db blog -->
+  <text x="72" y="133"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="9"
+        text-anchor="middle"
+        fill="#3D6B8A">oracle db blog</text>
+</svg>
