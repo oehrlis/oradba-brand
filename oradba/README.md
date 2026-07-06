@@ -63,14 +63,25 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 
 ---
 
-## Templates (in pandoc_template repo)
+## Templates (Source of Truth)
 
-| File | Format | Brand status |
+All OraDBA brand templates live in `templates/` in this directory.
+Distribute to consumers with `make sync-brand-templates` from the ai-toolkit root.
+
+| File | Format | Use |
 |---|---|---|
-| `templates/oradba.tex` | LaTeX/Pandoc | Updated with OraDBA palette |
-| `templates/oradba.docx` | Word/Pandoc | Updated with OraDBA palette |
-| `templates/pandoc_reference.pptx` | PowerPoint/Pandoc | Updated with OraDBA palette |
-| `templates/oradba.pptx` | PowerPoint presentation template | Full OraDBA template (13 layouts, Open Sans, OraDBA gradients) |
+| `templates/oradba.pptx` | PowerPoint | Presentation template (13 layouts, Open Sans, OraDBA gradients) |
+| `templates/oradba.docx` | Word/Pandoc | Document template with OraDBA palette |
+| `templates/oradba_no_gradient.docx` | Word/Pandoc | Variant without gradient header |
+| `templates/oradba.tex` | LaTeX/Pandoc | LaTeX template with OraDBA colors |
+| `templates/pandoc_reference.pptx` | PowerPoint/Pandoc | Pandoc style reference (OraDBA palette) |
+
+### Consumer repos (sync targets)
+
+| Consumer | Path | Makefile target |
+|---|---|---|
+| pandoc_template | `~/Repos/own/oehrlis/pandoc_template/templates/` | `sync-brand-templates-pandoc` |
+| talks | `~/...OneDrive/70_talks/master-slides/oradba/` | `sync-brand-templates-talks` |
 
 ---
 
