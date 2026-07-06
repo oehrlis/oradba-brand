@@ -324,6 +324,30 @@ def patch_styles(styles_xml: str) -> str:
         styles_xml = styles_xml.replace(f'w:val="{old}"', f'w:val="{C_DARK}"')
         styles_xml = styles_xml.replace(f'w:val="{old.lower()}"', f'w:val="{C_DARK}"')
 
+    # 6. Title: page break before + right-align (separate title page)
+    # Replace existing center jc with right, and add pageBreakBefore
+    styles_xml = re.sub(
+        r'(w:styleId="Title".{0,800}?)<w:jc w:val="center"\s*/>',
+        lambda m: m.group(1) + '<w:pageBreakBefore/><w:jc w:val="right"/>',
+        styles_xml, flags=re.S
+    )
+
+    # 7. Subtitle, Author, Date: right-align to match title page
+    for sid in ("Subtitle", "Author", "Date"):
+        # Add pPr with right-align if no pPr exists, or inject into existing pPr
+        if re.search(rf'w:styleId="{sid}".{{0,400}}?<w:pPr>', styles_xml, re.S):
+            styles_xml = re.sub(
+                rf'(w:styleId="{sid}".{{0,400}}?<w:pPr>)',
+                lambda m: m.group(1) + '<w:jc w:val="right"/>',
+                styles_xml, flags=re.S
+            )
+        else:
+            styles_xml = re.sub(
+                rf'(w:styleId="{sid}".{{0,400}}?)(<w:rPr>)',
+                lambda m: m.group(1) + '<w:pPr><w:jc w:val="right"/></w:pPr>' + m.group(2),
+                styles_xml, flags=re.S
+            )
+
     return styles_xml
 
 
@@ -331,17 +355,19 @@ def patch_styles(styles_xml: str) -> str:
 # Patch document.xml: insert header/footer references into sectPr
 # ---------------------------------------------------------------------------
 def patch_document(doc_xml: str) -> str:
-    """Add header/footer references to the section properties."""
+    """Add header/footer references to the section properties; fix table XML."""
+    ns_r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     hdr_ref = (
         f'<w:headerReference w:type="default" r:id="rId2"/>'
         f'<w:footerReference w:type="default" r:id="rId3"/>'
     )
-    # Insert before <w:footnotePr or </w:sectPr>, whichever comes first
+    # Inject header/footer into sectPr (there is exactly one in Pandoc default)
     doc_xml = doc_xml.replace(
         "<w:sectPr>",
-        f'<w:sectPr xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-        f"{hdr_ref}",
+        f'<w:sectPr xmlns:r="{ns_r}">{hdr_ref}',
     )
+    # Remove w:tblCaption — not universally supported and triggers Word repair dialog
+    doc_xml = re.sub(r'<w:tblCaption[^/]*/>', '', doc_xml)
     return doc_xml
 
 

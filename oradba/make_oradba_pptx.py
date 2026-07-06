@@ -271,10 +271,16 @@ def main():
         img7.save(media_dir / "image7.png", "PNG", optimize=True)
         print("  image7.png (1126x2000 portrait) replaced")
 
-        # image2.png: Accenture wordmark (204x54) → OraDBA logo banner
-        logo_banner = make_logo_banner(204, 54, ORADBA_LOGO_PNG)
-        logo_banner.save(media_dir / "image2.png", "PNG", optimize=True)
-        print("  image2.png (204x54 logo banner) replaced")
+        # image2.png: Accenture wordmark → OraDBA square logo (192×192)
+        # Use square logo directly so the 180×180pt XML container shows no distortion
+        if ORADBA_LOGO_PNG.exists():
+            logo_sq = Image.open(ORADBA_LOGO_PNG).convert("RGBA")
+            logo_sq.save(media_dir / "image2.png", "PNG", optimize=True)
+            print(f"  image2.png ({logo_sq.size} square logo) replaced")
+        else:
+            logo_banner = make_logo_banner(204, 54, ORADBA_LOGO_PNG)
+            logo_banner.save(media_dir / "image2.png", "PNG", optimize=True)
+            print("  image2.png (fallback banner) replaced")
 
         # image4.png: globe icon (256x256) → keep (generic, useful)
         print("  image4.png (globe icon) kept")
