@@ -366,8 +366,10 @@ def patch_document(doc_xml: str) -> str:
         "<w:sectPr>",
         f'<w:sectPr xmlns:r="{ns_r}">{hdr_ref}',
     )
-    # Remove w:tblCaption — not universally supported and triggers Word repair dialog
-    doc_xml = re.sub(r'<w:tblCaption[^/]*/>', '', doc_xml)
+    # Remove sample table entirely — Pandoc only reads styles, not sample content.
+    # The table has an empty <w:tblGrid/> which triggers Word's "Table Properties 1"
+    # auto-repair dialog every time the reference.docx is opened.
+    doc_xml = re.sub(r'\s*<w:tbl>.*?</w:tbl>', '', doc_xml, flags=re.S)
     return doc_xml
 
 
