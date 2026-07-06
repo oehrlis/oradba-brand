@@ -19,9 +19,8 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 | `assets/logo/oradba-logo-192.png` | PNG | 192x192 | PWA / touch icon |
 | `assets/logo/oradba-logo-512.png` | PNG | 512x512 | High-res icon (note: upscaled from 144px — see below) |
 
-> **Note on SVG text:** Text in the SVG files uses `font-family="Arial, Helvetica, sans-serif"`.
-> For production logos (print, embroidery, large-format), convert text to paths in
-> Inkscape (`Path > Object to Path`) or Affinity Designer (`Layer > Convert to Curves`).
+> **SVG text:** All text elements have been converted to paths via `rsvg-convert + pdftocairo`.
+> The SVG files are path-only — safe for print, embroidery, and large-format use without font dependencies.
 
 > **Note on 512px PNG:** Upscaled from the 144px source PNG using LANCZOS resampling.
 > For print-quality output, render the SVG at target resolution instead.
@@ -71,6 +70,7 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 | `templates/oradba.tex` | LaTeX/Pandoc | Updated with OraDBA palette |
 | `templates/oradba.docx` | Word/Pandoc | Updated with OraDBA palette |
 | `templates/pandoc_reference.pptx` | PowerPoint/Pandoc | Updated with OraDBA palette |
+| `templates/oradba.pptx` | PowerPoint presentation template | Full OraDBA template (13 layouts, Open Sans, OraDBA gradients) |
 
 ---
 
