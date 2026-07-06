@@ -283,8 +283,8 @@ $endif$
 \definecolor{default-filecolor}{HTML}{3D6B8A}
 \definecolor{default-citecolor}{HTML}{1E3446}
 \definecolor{default-urlcolor}{HTML}{3D6B8A}
-\definecolor{title-color}{HTML}{$if(title-color)$$title-color$$else$000000$endif$}
-\definecolor{subtitle-color}{HTML}{$if(subtitle-color)$$subtitle-color$$else$3D6B8A$endif$}
+\definecolor{title-color}{HTML}{$if(dark-titlepage)$F0F5F8$else$$if(title-color)$$title-color$$else$000000$endif$$endif$}
+\definecolor{subtitle-color}{HTML}{$if(dark-titlepage)$A8C8D8$else$$if(subtitle-color)$$subtitle-color$$else$3D6B8A$endif$$endif$}
 $if(footnotes-pretty)$
 % load footmisc in order to customize footnotes (footmisc has to be loaded before hyperref, cf. https://tex.stackexchange.com/a/169124/144087)
 \usepackage[hang,flushmargin,bottom,multiple]{footmisc}
@@ -954,9 +954,14 @@ $if(titlepage-background)$
 $else$
 \newgeometry{$for(geometry)$$geometry$$sep$,$endfor$}
 $endif$
+$if(dark-titlepage)$
+\definecolor{titlepage-color}{HTML}{1E3446}
+\newpagecolor{titlepage-color}\afterpage{\restorepagecolor}
+$else$
 $if(titlepage-color)$
 \definecolor{titlepage-color}{HTML}{$titlepage-color$}
 \newpagecolor{titlepage-color}\afterpage{\restorepagecolor}
+$endif$
 $endif$
 $if(titlepage-background)$
 \tikz[remember picture,overlay] \node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{$titlepage-background$}};
@@ -965,7 +970,7 @@ $endif$
 \begin{flushleft}
 \noindent
 \\[-1em]
-\color[HTML]{$if(titlepage-text-color)$$titlepage-text-color$$else$5F5F5F$endif$}
+\color[HTML]{$if(dark-titlepage)$F0F5F8$else$$if(titlepage-text-color)$$titlepage-text-color$$else$5F5F5F$endif$$endif$}
 \makebox[0pt][l]{\colorRule[$if(titlepage-rule-color)$$titlepage-rule-color$$else$3D6B8A$endif$]{1.3\textwidth}{$if(titlepage-rule-height)$$titlepage-rule-height$$else$4$endif$pt}}
 \par
 \noindent
