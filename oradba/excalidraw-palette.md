@@ -9,21 +9,21 @@ In the Excalidraw color picker, paste these hex values directly into the
 
 ## Core Colors
 
-| Role | Hex | Use in diagrams |
-|---|---|---|
+| Role       | Hex       | Use in diagrams                               |
+|------------|-----------|-----------------------------------------------|
 | Dark Slate | `#1E3446` | Background fills, primary boxes, dark anchors |
-| Steel Blue | `#3D6B8A` | Connectors, secondary boxes, borders |
-| Ice Blue | `#A8C8D8` | Highlight fills, callout backgrounds, arrows |
-| Near White | `#F0F5F8` | Text on dark fills, light area fills |
+| Steel Blue | `#3D6B8A` | Connectors, secondary boxes, borders          |
+| Ice Blue   | `#A8C8D8` | Highlight fills, callout backgrounds, arrows  |
+| Near White | `#F0F5F8` | Text on dark fills, light area fills          |
 
 ## Semantic Colors
 
-| Role | Hex | Use in diagrams |
-|---|---|---|
-| Success | `#00885A` | Compliant, safe, positive states |
-| Warning | `#EF6C00` | Elevated risk, medium severity |
-| Critical | `#C62828` | Breach, failure, critical findings |
-| Muted | `#A0B9C8` | Inactive, historical, disabled states |
+| Role     | Hex       | Use in diagrams                       |
+|----------|-----------|---------------------------------------|
+| Success  | `#00885A` | Compliant, safe, positive states      |
+| Warning  | `#EF6C00` | Elevated risk, medium severity        |
+| Critical | `#C62828` | Breach, failure, critical findings    |
+| Muted    | `#A0B9C8` | Inactive, historical, disabled states |
 
 ## Copy-paste color list (Excalidraw sidebar)
 
@@ -40,16 +40,16 @@ In the Excalidraw color picker, paste these hex values directly into the
 
 ## Recommended combinations per element type
 
-| Element | Stroke | Fill | Label text |
-|---|---|---|---|
-| Primary box | `#1E3446` | `#3D6B8A` | `#F0F5F8` |
-| Secondary box | `#3D6B8A` | `#A8C8D8` | `#1E3446` |
-| Callout / note | `#3D6B8A` | `#F0F5F8` | `#1E3446` |
-| Arrow / connector | `#3D6B8A` | — | `#1E3446` |
-| Success state | `#00885A` | `#00885A` | `#FFFFFF` |
-| Warning state | `#EF6C00` | `#EF6C00` | `#FFFFFF` |
-| Critical state | `#C62828` | `#C62828` | `#FFFFFF` |
-| Dark header | `#1E3446` | `#1E3446` | `#F0F5F8` |
+| Element           | Stroke    | Fill      | Label text |
+|-------------------|-----------|-----------|------------|
+| Primary box       | `#1E3446` | `#3D6B8A` | `#F0F5F8`  |
+| Secondary box     | `#3D6B8A` | `#A8C8D8` | `#1E3446`  |
+| Callout / note    | `#3D6B8A` | `#F0F5F8` | `#1E3446`  |
+| Arrow / connector | `#3D6B8A` | —         | `#1E3446`  |
+| Success state     | `#00885A` | `#00885A` | `#FFFFFF`  |
+| Warning state     | `#EF6C00` | `#EF6C00` | `#FFFFFF`  |
+| Critical state    | `#C62828` | `#C62828` | `#FFFFFF`  |
+| Dark header       | `#1E3446` | `#1E3446` | `#F0F5F8`  |
 
 ## Mermaid classDefs (same palette, for reference)
 
