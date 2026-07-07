@@ -21,7 +21,6 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 
 > **SVG text:** All text elements have been converted to paths via `rsvg-convert + pdftocairo`.
 > The SVG files are path-only — safe for print, embroidery, and large-format use without font dependencies.
-
 > **Note on 512px PNG:** Upscaled from the 144px source PNG using LANCZOS resampling.
 > For print-quality output, render the SVG at target resolution instead.
 

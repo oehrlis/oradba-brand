@@ -27,7 +27,7 @@ In the Excalidraw color picker, paste these hex values directly into the
 
 ## Copy-paste color list (Excalidraw sidebar)
 
-```
+```text
 #1E3446
 #3D6B8A
 #A8C8D8
@@ -53,7 +53,7 @@ In the Excalidraw color picker, paste these hex values directly into the
 
 ## Mermaid classDefs (same palette, for reference)
 
-```
+```mermaid
 classDef primary   fill:#3D6B8A,stroke:#1E3446,color:#F0F5F8,font-weight:bold
 classDef dark      fill:#1E3446,stroke:#3D6B8A,color:#F0F5F8,font-weight:bold
 classDef light     fill:#A8C8D8,stroke:#3D6B8A,color:#1E3446
