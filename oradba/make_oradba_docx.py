@@ -324,11 +324,13 @@ def patch_styles(styles_xml: str) -> str:
         styles_xml = styles_xml.replace(f'w:val="{old}"', f'w:val="{C_DARK}"')
         styles_xml = styles_xml.replace(f'w:val="{old.lower()}"', f'w:val="{C_DARK}"')
 
-    # 6. Title: page break before + right-align (separate title page)
-    # Replace existing center jc with right, and add pageBreakBefore
+    # 6. Title: right-align for title page look.
+    # Do NOT add pageBreakBefore here — Subtitle/Author/Date inherit from Title,
+    # so pageBreakBefore would cascade and put each on its own page.
+    # Instead, Heading1 gets pageBreakBefore (step 8) to start content on page 2.
     styles_xml = re.sub(
         r'(w:styleId="Title".{0,800}?)<w:jc w:val="center"\s*/>',
-        lambda m: m.group(1) + '<w:pageBreakBefore/><w:jc w:val="right"/>',
+        lambda m: m.group(1) + '<w:jc w:val="right"/>',
         styles_xml, flags=re.S
     )
 
@@ -347,6 +349,15 @@ def patch_styles(styles_xml: str) -> str:
                 lambda m: m.group(1) + '<w:pPr><w:jc w:val="right"/></w:pPr>' + m.group(2),
                 styles_xml, flags=re.S
             )
+
+    # 8. Heading1: add pageBreakBefore so each major section starts on a new page.
+    # This also creates a natural title page: Title/Subtitle/Author/Date on page 1,
+    # first Heading 1 forces content to start on page 2.
+    styles_xml = re.sub(
+        r'(w:styleId="Heading1".{0,600}?<w:pPr>)',
+        lambda m: m.group(1) + '<w:pageBreakBefore/>',
+        styles_xml, flags=re.S
+    )
 
     return styles_xml
 
