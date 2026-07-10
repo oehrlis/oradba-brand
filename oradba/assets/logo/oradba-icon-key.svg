@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- Background rounded rectangle (matches OraDBA logo icon) -->
+  <rect width="108" height="108" rx="13.5" fill="#1e3446"/>
+
+  <!-- Shackle (arch): both posts enter lock body, ∩ shape -->
+  <path d="M 36 58 L 36 37 A 18 18 0 0 1 72 37 L 72 58"
+        fill="none" stroke="#a8c8d8" stroke-width="7.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Lock body -->
+  <rect x="23" y="54" width="62" height="34" rx="5" fill="#3d6b8a"/>
+
+  <!-- Top highlight ellipse (matches OraDBA DB cylinder style) -->
+  <ellipse cx="54" cy="54" rx="31" ry="4" fill="#82aac3"/>
+
+  <!-- Bottom shadow ellipse -->
+  <ellipse cx="54" cy="88" rx="31" ry="3.5" fill="#2d5270" stroke="#5082a0" stroke-width="1"/>
+
+  <!-- Keyhole: circle + slot -->
+  <circle cx="54" cy="68" r="6.5" fill="#1e3446"/>
+  <rect x="51" y="68" width="6" height="10" rx="2" fill="#1e3446"/>
+
+  <!-- "Key" label -->
+  <text x="54" y="102"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="14" font-weight="700"
+        text-anchor="middle" fill="#f0f5f8" letter-spacing="1">Key</text>
+</svg>
