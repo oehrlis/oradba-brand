@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <defs>
+    <linearGradient id="brain-fill" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#EEF7FC"/>
+      <stop offset="100%" stop-color="#C4DCEA"/>
+    </linearGradient>
+    <radialGradient id="db-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4D7898" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E3446" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cr1"><rect x="95" y="244" width="212" height="31"/></clipPath>
+    <clipPath id="cr2"><rect x="95" y="278" width="212" height="31"/></clipPath>
+    <clipPath id="cr3"><rect x="95" y="319" width="212" height="31"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="520" rx="24" fill="#1E3446"/>
+
+  <!-- Glow behind DB -->
+  <ellipse cx="200" cy="300" rx="140" ry="90" fill="url(#db-glow)"/>
+
+  <!--
+    Brain from brain-outline.svg (source 640×504, brain bounds x≈96-536, y≈61-440).
+    Scaled 0.517× and translated so brain occupies x=86-314, y=12-209 in logo coords.
+    transform: matrix(scale,0,0,scale,tx,ty) = matrix(0.517,0,0,0.517,36.4,-19.5)
+  -->
+  <g transform="matrix(0.517,0,0,0.517,36.4,-19.5)"
+     fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Outer silhouette — filled with brand gradient, stroked with brand blue -->
+    <path d="M218 94
+             C190 91 169 102 153 119
+             C145 127 141 136 138 145
+             C112 160 96 182 96 207
+             C96 235 110 259 131 272
+             C147 282 167 284 185 276
+             C198 297 225 305 246 295
+             C252 292 258 288 263 282
+             C267 312 283 333 310 338
+             C334 342 347 351 359 370
+             C372 390 381 412 389 428
+             C395 440 411 434 411 423
+             C411 414 403 401 402 389
+             C401 376 403 365 412 358
+             C420 352 431 357 445 354
+             C470 349 486 330 489 301
+             C513 301 529 286 533 264
+             C536 244 528 222 520 207
+             C528 184 516 156 493 142
+             C485 137 482 130 476 124
+             C458 103 433 91 404 91
+             C389 75 371 67 350 66
+             C335 65 321 69 311 77
+             C281 61 247 68 218 94 Z"
+      fill="url(#brain-fill)" stroke="#6890A8" stroke-width="10.5"/>
+
+    <!-- Internal folds — left/top area -->
+    <path d="M218 94 C232 102 240 114 242 129"              stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M138 145 C143 159 154 169 170 175"             stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M169 190 C170 172 183 161 198 161
+             C213 161 224 173 235 181
+             C249 191 265 189 279 187
+             C290 186 300 190 306 197"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M263 282 C275 266 292 258 310 261
+             C324 263 335 269 343 278"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M216 231 C196 235 184 253 185 276"             stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M260 194 C251 205 251 222 259 234"             stroke="#8AAEC0" stroke-width="9"/>
+
+    <!-- Internal folds — central/top area -->
+    <path d="M311 77 C303 99 307 124 321 138
+             C333 149 347 151 357 164
+             C362 170 366 177 368 184"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M404 91 C394 102 388 114 386 129"              stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M420 155 C426 174 423 193 413 207
+             C404 220 393 226 378 227
+             C357 228 337 221 318 232"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M333 108 C347 98 363 97 377 103"               stroke="#8AAEC0" stroke-width="9"/>
+
+    <!-- Internal folds — right-side area -->
+    <path d="M413 207 C426 193 445 194 461 201
+             C477 208 488 221 501 220
+             C509 219 516 214 520 207"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M435 242 C436 267 450 286 471 295
+             C477 298 483 300 489 301"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M439 269 C426 274 414 276 401 277
+             C383 279 372 290 368 309"                      stroke="#8AAEC0" stroke-width="9"/>
+    <path d="M286 305 C298 314 313 317 327 315"             stroke="#8AAEC0" stroke-width="9"/>
+  </g>
+
+  <!-- Brainstem connector: from brain inferior surface (~y=160) to DB top (y=225) -->
+  <rect x="191" y="160" width="18" height="67" rx="7" fill="#2D5270"/>
+
+  <!-- ── DB Cylinder (rx=100, ry=18, body h=150, top at y=225) ── -->
+  <rect x="100" y="225" width="200" height="150" fill="#3D6B8A"/>
+
+  <ellipse cx="200" cy="260" rx="100" ry="18"
+    fill="none" stroke="#82AAC3" stroke-width="1.5" clip-path="url(#cr1)"/>
+  <ellipse cx="200" cy="294" rx="100" ry="18"
+    fill="none" stroke="#6496B4" stroke-width="1.5" clip-path="url(#cr2)"/>
+  <ellipse cx="200" cy="335" rx="100" ry="18"
+    fill="none" stroke="#5082A0" stroke-width="1.5" clip-path="url(#cr3)"/>
+
+  <ellipse cx="200" cy="375" rx="100" ry="18"
+    fill="#2D5270" stroke="#5082A0" stroke-width="1.5"/>
+
+  <ellipse cx="200" cy="225" rx="100" ry="18"
+    fill="#A8C8D8" stroke="#D0E5EE" stroke-width="1.5"/>
+
+  <!-- ── Wordmark ── -->
+  <text x="200" y="428"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="30" font-weight="bold"
+    fill="#F0F5F8" text-anchor="middle" letter-spacing="1">OradBA</text>
+  <text x="200" y="454"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="13" fill="#A8C8D8" text-anchor="middle" letter-spacing="0.5">knowledge base</text>
+</svg>

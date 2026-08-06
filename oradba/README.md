@@ -9,18 +9,33 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 
 ## Logo Assets
 
+<!-- markdownlint-disable MD013 -->
+
 | File | Format | Size | Use |
 |---|---|---|---|
-| `assets/logo/oradba-logo.svg` | SVG | scalable | Primary — web, docs, print |
-| `assets/logo/oradba-logo-icon.svg` | SVG | scalable | Icon without bg — embed in other layouts |
-| `assets/logo/oradba-logo-white.svg` | SVG | scalable | White variant — dark slide headers |
+| `assets/logo/oradba-logo.svg` | SVG | scalable | Primary (color, with dark bg) - web, docs, print, prominent placement on dark |
+| `assets/logo/oradba-logo-icon.svg` | SVG | scalable | Icon without bg - embed in other layouts |
+| `assets/logo/oradba-logo-white.svg` | SVG | scalable | White MONO variant - small marks / headers only (see note) |
 | `assets/logo/oradba-logo-32.png` | PNG | 32x32 | Favicon |
 | `assets/logo/oradba-logo-64.png` | PNG | 64x64 | 2x Favicon / small icon |
 | `assets/logo/oradba-logo-192.png` | PNG | 192x192 | PWA / touch icon |
-| `assets/logo/oradba-logo-512.png` | PNG | 512x512 | High-res icon (note: upscaled from 144px — see below) |
+| `assets/logo/oradba-logo-512.png` | PNG | 512x512 | High-res icon (note: upscaled from 144px - see below) |
+| `assets/logo/oradba-icon-key.svg` | SVG | scalable | Padlock security mark (dark bg) - security topics, footers |
+| `assets/logo/oradba-icon-key-32/64/180/512.png` | PNG | 32-512 | Key icon raster sizes |
+| `assets/logo/kb-logo-brain-nodes.svg` | SVG | scalable | Knowledge Base logo - brain + knowledge-node ring + DB cylinder (prominent, e.g. deck title) |
+| `assets/logo/kb-logo-brain-db.svg` | SVG | scalable | KB logo variant - brain over DB cylinder |
+| `assets/logo/kb-logo-neural-hub.svg` | SVG | scalable | KB logo variant - neural hub motif |
+| `assets/logo/kb-logo-180.png` | PNG | 180x180 | kb.oradba.ch iOS homescreen icon |
 
-> **SVG text:** All text elements have been converted to paths via `rsvg-convert + pdftocairo`.
-> The SVG files are path-only — safe for print, embroidery, and large-format use without font dependencies.
+<!-- markdownlint-enable MD013 -->
+
+> **SVG text:** Text in `oradba-logo*` SVGs is converted to paths via `rsvg-convert + pdftocairo`;
+> path-only, safe for print/embroidery/large-format without font dependencies.
+> **White vs color:** `oradba-logo-white.svg` is a MONOCHROME white silhouette - on a dark
+> background its internal detail (cylinder rings at low opacity, wordmark) collapses to a flat
+> white shape. Use it only for small marks or where a single-color logo is required. For a
+> prominent logo on dark, use the COLOR `oradba-logo.svg` (it carries its own dark rounded-rect
+> background) or a `kb-logo-*` variant.
 > **Note on 512px PNG:** Upscaled from the 144px source PNG using LANCZOS resampling.
 > For print-quality output, render the SVG at target resolution instead.
 

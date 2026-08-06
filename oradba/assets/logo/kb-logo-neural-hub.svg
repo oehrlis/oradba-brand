@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <radialGradient id="hub-glow" cx="50%" cy="51%" r="40%">
+      <stop offset="0%" stop-color="#4D7898" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1E3446" stop-opacity="0"/>
+    </radialGradient>
+    <!--
+      DB cylinder: rx=100, ry=18  →  ry/rx=0.18  (matches original 0.178)
+      body height=150             →  h/rx=1.50   (matches original 1.444)
+      top cap cy=180, body y=180-330, bottom cap cy=330
+      visual DB: y=162 to y=348 (186 px total)
+      vertical centre: y=255  (canvas centre)
+    -->
+    <clipPath id="br1"><rect x="145" y="199" width="212" height="31"/></clipPath>
+    <clipPath id="br2"><rect x="145" y="233" width="212" height="31"/></clipPath>
+    <clipPath id="br3"><rect x="145" y="274" width="212" height="31"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="500" rx="24" fill="#1E3446"/>
+
+  <!-- Central glow -->
+  <ellipse cx="250" cy="255" rx="165" ry="148" fill="url(#hub-glow)"/>
+
+  <!-- ── Hub spoke lines (behind DB) ──
+       6 nodes on a regular hexagon, radius 155 from hub centre (250,255).
+       DB drawn on top hides the inner portions of each spoke.
+  -->
+  <g stroke="#3D6B8A" stroke-width="1.5" opacity="0.8">
+    <line x1="250" y1="255" x2="405" y2="255"/>
+    <line x1="250" y1="255" x2="328" y2="389"/>
+    <line x1="250" y1="255" x2="173" y2="389"/>
+    <line x1="250" y1="255" x2="95"  y2="255"/>
+    <line x1="250" y1="255" x2="173" y2="121"/>
+    <line x1="250" y1="255" x2="328" y2="121"/>
+  </g>
+
+  <!-- Outer hexagonal ring connections -->
+  <g stroke="#5082A0" stroke-width="1" opacity="0.55" stroke-dasharray="4 3">
+    <line x1="405" y1="255" x2="328" y2="389"/>
+    <line x1="328" y1="389" x2="173" y2="389"/>
+    <line x1="173" y1="389" x2="95"  y2="255"/>
+    <line x1="95"  y1="255" x2="173" y2="121"/>
+    <line x1="173" y1="121" x2="328" y2="121"/>
+    <line x1="328" y1="121" x2="405" y2="255"/>
+  </g>
+
+  <!-- ── Knowledge nodes ── -->
+  <g fill="#2D4F68" stroke="#6496B4" stroke-width="2">
+    <circle cx="405" cy="255" r="22"/>
+    <circle cx="328" cy="389" r="22"/>
+    <circle cx="173" cy="389" r="22"/>
+    <circle cx="95"  cy="255" r="22"/>
+    <circle cx="173" cy="121" r="22"/>
+    <circle cx="328" cy="121" r="22"/>
+  </g>
+  <g fill="#82AAC3" opacity="0.75">
+    <circle cx="405" cy="255" r="9"/>
+    <circle cx="328" cy="389" r="9"/>
+    <circle cx="173" cy="389" r="9"/>
+    <circle cx="95"  cy="255" r="9"/>
+    <circle cx="173" cy="121" r="9"/>
+    <circle cx="328" cy="121" r="9"/>
+  </g>
+
+  <!-- ── DB Cylinder — rx=100, ry=18, body h=150 (same as brain+DB logo) ── -->
+  <!-- Body: x=150–350, y=180–330 -->
+  <rect x="150" y="180" width="200" height="150" fill="#3D6B8A"/>
+
+  <!-- Rings at 23 / 46 / 73 % of body height (cy=215, 249, 290) -->
+  <ellipse cx="250" cy="215" rx="100" ry="18"
+    fill="none" stroke="#82AAC3" stroke-width="1.5" clip-path="url(#br1)"/>
+  <ellipse cx="250" cy="249" rx="100" ry="18"
+    fill="none" stroke="#6496B4" stroke-width="1.5" clip-path="url(#br2)"/>
+  <ellipse cx="250" cy="290" rx="100" ry="18"
+    fill="none" stroke="#5082A0" stroke-width="1.5" clip-path="url(#br3)"/>
+
+  <!-- Bottom cap -->
+  <ellipse cx="250" cy="330" rx="100" ry="18"
+    fill="#2D5270" stroke="#5082A0" stroke-width="1.5"/>
+
+  <!-- Top cap -->
+  <ellipse cx="250" cy="180" rx="100" ry="18"
+    fill="#A8C8D8" stroke="#D0E5EE" stroke-width="1.5"/>
+
+  <!-- ── Wordmark ── -->
+  <text x="250" y="452"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="26" font-weight="bold"
+    fill="#F0F5F8" text-anchor="middle" letter-spacing="1">OradBA</text>
+  <text x="250" y="474"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="12" fill="#A8C8D8" text-anchor="middle" letter-spacing="0.5">knowledge base</text>
+</svg>
