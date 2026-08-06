@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="500" height="520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -50 500 570" width="500" height="570">
   <defs>
     <linearGradient id="brain-fill" x1="0.3" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#EEF7FC"/>
@@ -29,7 +29,7 @@
   </defs>
 
   <!-- Background -->
-  <rect width="500" height="520" rx="24" fill="#1E3446"/>
+  <rect y="-50" width="500" height="570" rx="24" fill="#1E3446"/>
 
   <!-- Central glow -->
   <ellipse cx="250" cy="255" rx="200" ry="195" fill="url(#hub-glow)"/>
@@ -151,7 +151,7 @@
   <text x="250" y="428"
     font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
     font-size="30" font-weight="bold"
-    fill="#F0F5F8" text-anchor="middle" letter-spacing="1">OradBA</text>
+    fill="#F0F5F8" text-anchor="middle" letter-spacing="1">OraDBA</text>
   <text x="250" y="454"
     font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
     font-size="13" fill="#A8C8D8" text-anchor="middle" letter-spacing="0.5">knowledge base</text>
