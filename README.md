@@ -31,8 +31,8 @@ cd shared/brand && git checkout v1.0.0 && cd -
 git submodule update --init --recursive
 ```
 
-Fonts live at `shared/oradba/fonts/`, templates at
-`shared/oradba/templates/`.
+Fonts live at `shared/brand/oradba/fonts/`, templates at
+`shared/brand/oradba/templates/`.
 
 ### Release artefact (docker-pandoc)
 
