@@ -1,22 +1,26 @@
 oradba-brand - NOTICE
 =====================
 
-This repository contains commercially licensed fonts that are the property of
-their respective owners and are NOT open source:
-
-  - Graphik (Commercial Type)
-  - GT-Sectra Fine (Grilli Type)
-
-These fonts are the Accenture corporate typefaces and are included here solely
-for internal document production under the applicable Accenture font licence.
-
-Restrictions:
-  - This repository MUST remain private.
-  - Do NOT redistribute, publish, or embed the fonts outside licensed use.
-  - Do NOT make this repository or its release artefacts public.
+As of v2.0.0 this repository contains **only OraDBA-owned brand assets** (logos,
+colour tokens, and OraDBA document templates that use the open-source Open Sans
+typeface). The commercially licensed Accenture fonts (Graphik, GT-Sectra) have
+been removed from the working tree and moved to the private `accenture-brand`
+repository.
 
 All OraDBA-owned assets (logos, colour tokens, templates authored by OraDBA) are
 owned by Stefan Oehrli / oradba.ch.
 
-A font-free OraDBA brand variant is planned (Phase 2) to enable a public brand
-repository without the licensed Accenture fonts.
+Public-capability status
+------------------------
+
+The working tree is now font-free and OraDBA-only. However, the licensed fonts
+still exist in the **git history** (commit that added them, and the v1.0.0 tag).
+Until that history is purged (planned: `git filter-repo` + retag), this
+repository MUST remain **private**.
+
+  - Do NOT make this repository public before the font history has been purged.
+  - After the history purge, only OraDBA-owned assets remain and the repository
+    can be published.
+
+Accenture-owned assets (licensed fonts, Accenture colours and templates) live in
+the separate private `accenture-brand` repository.

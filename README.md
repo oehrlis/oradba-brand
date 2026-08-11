@@ -1,23 +1,31 @@
 # oradba-brand
 
-Single source of truth for OraDBA/Accenture brand assets: logos, colour tokens,
-document templates, and licensed fonts. Consumed by all OraDBA projects via git
-submodule or release artefact - **never by copy**.
+Single source of truth for **OraDBA-owned** brand assets: logos, colour tokens,
+and Open-Sans document templates. Consumed by OraDBA projects that produce
+OraDBA/community output via git submodule or release artefact - **never by copy**.
 
-> Private repository. Contains commercially licensed Accenture fonts (Graphik,
-> GT-Sectra) - see [`NOTICE`](NOTICE). Do not make public or redistribute.
+> As of v2.0.0 this repo is **font-free and OraDBA-only** (blue palette, logos,
+> Open-Sans templates). The licensed Accenture fonts moved to the private
+> `accenture-brand` repo. The repo is still private until the font git-history is
+> purged - see [`NOTICE`](NOTICE).
+
+For **Accenture** deliverables (Graphik, Accenture purple, slide masters) use the
+private [`accenture-brand`](https://github.com/oehrlis/accenture-brand) repo.
 
 ## Contents
 
 ```text
 oradba/
   assets/logo/       OraDBA logos + KB logos (SVG + PNG)
-  assets/colors/     colour tokens (css, scss, json, py)
-  fonts/             licensed fonts (Graphik, GT-Sectra) - Accenture
-  templates/         Pandoc/Word/PowerPoint templates (oradba.tex, .docx, .pptx)
+  assets/colors/     OraDBA colour tokens (css, scss, json, py)
+  templates/         Pandoc/Word/PowerPoint templates (oradba.tex, .docx, .pptx) - Open Sans
   make_oradba_*.py   template generators
 references/          full brand style guide
 ```
+
+OraDBA templates use the open-source **Open Sans** typeface, expected to be
+present on the build host (e.g. installed in the docker-pandoc image). No fonts
+are bundled here.
 
 ## How to consume
 
@@ -27,30 +35,18 @@ Pin to a release tag; assets are then available under the submodule path.
 
 ```bash
 git submodule add git@github.com:oehrlis/oradba-brand.git shared/brand
-cd shared/brand && git checkout v1.0.0 && cd -
+cd shared/brand && git checkout v2.0.0 && cd -
 git submodule update --init --recursive
 ```
 
-Fonts live at `shared/brand/oradba/fonts/`, templates at
-`shared/brand/oradba/templates/`.
-
-### Release artefact (docker-pandoc)
-
-For image builds that bake fonts in, pull the versioned font pack from the GitHub
-release instead of nesting a submodule:
-
-```bash
-make package            # builds dist/oradba-fonts-<version>.tar.gz locally
-# or in CI: download the asset from the oradba-brand GitHub release
-```
+Templates live at `shared/brand/oradba/templates/`, colours at
+`shared/brand/oradba/assets/colors/`, logos at `shared/brand/oradba/assets/logo/`.
 
 ## Versioning
 
 SemVer in [`VERSION`](VERSION); see [`CHANGELOG.md`](CHANGELOG.md). Consumers pin
 to a tag, never to `main`.
 
-## Phase 2 (planned)
-
-A font-free OraDBA brand variant that does not depend on Accenture-licensed fonts,
-so the OraDBA-owned brand can live in a public repo. Tracked in
-`~/notes/projects/repo-entflechtung.md`.
+- **v2.0.0** (breaking): licensed Accenture fonts removed. Consumers that need
+  Graphik must switch their submodule to `accenture-brand`.
+- **v1.0.0**: last release that bundled the licensed fonts (now superseded).
