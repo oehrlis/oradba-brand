@@ -10,7 +10,7 @@ submodule or release artefact - **never by copy**.
 ## Contents
 
 ```text
-brand/oradba/
+oradba/
   assets/logo/       OraDBA logos + KB logos (SVG + PNG)
   assets/colors/     colour tokens (css, scss, json, py)
   fonts/             licensed fonts (Graphik, GT-Sectra) - Accenture
@@ -31,8 +31,8 @@ cd shared/brand && git checkout v1.0.0 && cd -
 git submodule update --init --recursive
 ```
 
-Fonts live at `shared/brand/brand/oradba/fonts/`, templates at
-`shared/brand/brand/oradba/templates/`.
+Fonts live at `shared/oradba/fonts/`, templates at
+`shared/oradba/templates/`.
 
 ### Release artefact (docker-pandoc)
 

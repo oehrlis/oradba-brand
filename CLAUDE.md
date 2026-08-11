@@ -14,10 +14,10 @@ See `NOTICE`. Do not publish.
 
 ## Structure
 
-- `brand/oradba/assets/` - logos, colour tokens
-- `brand/oradba/fonts/` - licensed fonts (Graphik, GT-Sectra)
-- `brand/oradba/templates/` - Pandoc/Word/PowerPoint templates
-- `brand/oradba/make_oradba_*.py` - template generators
+- `oradba/assets/` - logos, colour tokens
+- `oradba/fonts/` - licensed fonts (Graphik, GT-Sectra)
+- `oradba/templates/` - Pandoc/Word/PowerPoint templates
+- `oradba/make_oradba_*.py` - template generators
 - `references/oradba-brand.md` - full style guide
 
 ## Conventions

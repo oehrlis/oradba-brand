@@ -3,7 +3,7 @@
 
 SHELL        := /usr/bin/env bash
 VERSION      := $(shell cat VERSION)
-BRAND_DIR    := brand/oradba
+BRAND_DIR    := oradba
 FONTS_DIR    := $(BRAND_DIR)/fonts
 DIST         := dist
 FONT_PACK    := $(DIST)/oradba-fonts-$(VERSION).tar.gz

@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Initial `oradba-brand` repository, extracted from `ai-toolkit/shared/brand`
   with full git history preserved (`git subtree split`).
 - Licensed Accenture fonts (Graphik, GT-Sectra) as single source under
-  `brand/oradba/fonts/`.
+  `oradba/fonts/`.
 - Repository scaffolding: `CLAUDE.md`, `README.md`, `Makefile`, `VERSION`,
   `NOTICE`, `.gitignore`.
 - Full brand style guide under `references/oradba-brand.md`.
