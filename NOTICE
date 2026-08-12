@@ -1,26 +1,20 @@
 oradba-brand - NOTICE
 =====================
 
-As of v2.0.0 this repository contains **only OraDBA-owned brand assets** (logos,
-colour tokens, and OraDBA document templates that use the open-source Open Sans
-typeface). The commercially licensed Accenture fonts (Graphik, GT-Sectra) have
-been removed from the working tree and moved to the private `accenture-brand`
-repository.
+This repository contains **only OraDBA-owned brand assets**: logos, colour
+tokens, and OraDBA document templates that use the open-source Open Sans
+typeface. All are owned by Stefan Oehrli / oradba.ch.
 
-All OraDBA-owned assets (logos, colour tokens, templates authored by OraDBA) are
-owned by Stefan Oehrli / oradba.ch.
+The commercially licensed Accenture fonts (Graphik, GT-Sectra), the Accenture
+colour tokens/templates, and the Accenture-reading template generators live in
+the separate **private** `accenture-brand` repository - never here.
 
-Public-capability status
-------------------------
+History
+-------
 
-The working tree is now font-free and OraDBA-only. However, the licensed fonts
-still exist in the **git history** (commit that added them, and the v1.0.0 tag).
-Until that history is purged (planned: `git filter-repo` + retag), this
-repository MUST remain **private**.
+The licensed Accenture fonts were removed from the working tree in v2.0.0 and
+purged from the full git history (`git filter-repo`) in v2.1.0. No licensed
+fonts remain in any revision, so this repository is safe to publish.
 
-  - Do NOT make this repository public before the font history has been purged.
-  - After the history purge, only OraDBA-owned assets remain and the repository
-    can be published.
-
-Accenture-owned assets (licensed fonts, Accenture colours and templates) live in
-the separate private `accenture-brand` repository.
+  - Do NOT add licensed fonts or Accenture-owned assets to this repository.
+  - Keep anything Accenture-licensed in the private `accenture-brand` repo.

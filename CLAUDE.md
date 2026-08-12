@@ -10,22 +10,22 @@ release artefact, never copy.
 
 ## Host
 
-GitHub primary. Currently **private**: the working tree is font-free and
-OraDBA-only, but the licensed fonts still exist in git history (v1.0.0). The repo
-stays private until that history is purged (`git filter-repo` + retag); after
-that it can be published. See `NOTICE`.
+GitHub primary, **public-capable** (community/OraDBA per G2 host model). The tree
+is font-free and OraDBA-only, and the licensed fonts were purged from git history
+in v2.1.0 (`git filter-repo`) - no licensed assets remain in any revision. Do not
+add anything Accenture-licensed here. See `NOTICE`.
 
 ## Structure
 
 - `oradba/assets/` - logos, colour tokens (OraDBA blue)
 - `oradba/templates/` - Pandoc/Word/PowerPoint templates (Open Sans)
-- `oradba/make_oradba_*.py` - template generators
 - `references/oradba-brand.md` - full style guide
 
 ## Companion repo
 
 `accenture-brand` (private) holds the Accenture assets (licensed Graphik/GT-Sectra
-fonts, Accenture colours, slide masters). A consumer picks the submodule matching
+fonts, Accenture colours, slide masters) and the template generators (`tools/`)
+that read the private Accenture master. A consumer picks the submodule matching
 the output brand it produces. Never copy assets between the two.
 
 ## Conventions

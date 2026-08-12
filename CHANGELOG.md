@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-08-12
+
+### Changed
+
+- Licensed Accenture fonts **purged from the full git history**
+  (`git filter-repo`), not just the working tree - no licensed fonts remain in
+  any revision. The repository is now public-capable. A pre-purge safety branch
+  was kept temporarily and then deleted.
+
+### Removed
+
+- Template generators (`make_oradba_*.py`) moved to the private `accenture-brand`
+  repo (`tools/`) - they read the private Accenture master and embed the
+  Accenture colour map, so they must not live in a public repo. This repo now
+  ships only the finished OraDBA templates.
+
+### Notes
+
+- Consumers pinned to `v2.0.0` are unaffected (the finished templates and the
+  `v2.0.0` tag commit are unchanged by the follow-on `v2.1.0`).
+
 ## [2.0.0] - 2026-08-11
 
 ### Removed
