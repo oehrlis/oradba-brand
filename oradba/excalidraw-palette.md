@@ -45,7 +45,7 @@ In the Excalidraw color picker, paste these hex values directly into the
 | Primary box       | `#1E3446` | `#3D6B8A` | `#F0F5F8`  |
 | Secondary box     | `#3D6B8A` | `#A8C8D8` | `#1E3446`  |
 | Callout / note    | `#3D6B8A` | `#F0F5F8` | `#1E3446`  |
-| Arrow / connector | `#3D6B8A` | —         | `#1E3446`  |
+| Arrow / connector | `#3D6B8A` | -         | `#1E3446`  |
 | Success state     | `#00885A` | `#00885A` | `#FFFFFF`  |
 | Warning state     | `#EF6C00` | `#EF6C00` | `#FFFFFF`  |
 | Critical state    | `#C62828` | `#C62828` | `#FFFFFF`  |

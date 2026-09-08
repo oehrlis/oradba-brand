@@ -9,8 +9,6 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 
 ## Logo Assets
 
-<!-- markdownlint-disable MD013 -->
-
 | File | Format | Size | Use |
 |---|---|---|---|
 | `assets/logo/oradba-logo.svg` | SVG | scalable | Primary (color, with dark bg) - web, docs, print, prominent placement on dark |
@@ -26,8 +24,6 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 | `assets/logo/kb-logo-brain-db.svg` | SVG | scalable | KB logo variant - brain over DB cylinder |
 | `assets/logo/kb-logo-neural-hub.svg` | SVG | scalable | KB logo variant - neural hub motif |
 | `assets/logo/kb-logo-180.png` | PNG | 180x180 | kb.oradba.ch iOS homescreen icon |
-
-<!-- markdownlint-enable MD013 -->
 
 > **SVG text:** Text in `oradba-logo*` SVGs is converted to paths via `rsvg-convert + pdftocairo`;
 > path-only, safe for print/embroidery/large-format without font dependencies.
@@ -107,4 +103,4 @@ Distribute to consumers with `make sync-brand-templates` from the ai-toolkit roo
 | `#FFFFFF` | `#3D6B8A` | OK |
 | `#1E3446` | `#A8C8D8` | OK |
 | `#1E3446` | `#F0F5F8` | OK |
-| `#FFFFFF` | `#A8C8D8` | Avoid — too low contrast |
+| `#FFFFFF` | `#A8C8D8` | Avoid - too low contrast |

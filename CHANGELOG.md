@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-09-08
+
+### Added
+
+- `.markdownlint.json` - the config `references/oradba-brand.md` already cited as
+  the source of the 120-character limit but that never existed in this repo.
+  Byte-identical to the `ai-toolkit` config, so this repo and the consumers that
+  embed it as the `shared/brand` submodule lint against one standard. Without it
+  `make lint` ran against the markdownlint default of 80 characters and produced
+  101 findings, almost all MD013.
+
+### Changed
+
+- `make lint` now separates "tool missing" from "tool found problems". It was a
+  single `&& ... || echo "markdownlint not installed - skipping"`, so any
+  non-zero markdownlint exit hit the `||`: 101 findings printed "not installed"
+  and exited 0. The target had no red state at all, which is why the missing
+  config went unnoticed for two releases. It now fails on findings, and reports a
+  missing tool separately, naming the install command and the fact that nothing
+  was checked.
+- `references/oradba-brand.md` markdown conventions: the table rule documented
+  `enable` as the way to close a suppression block. `enable` switches on rules
+  the config deliberately disables; only `markdownlint-restore` reinstates the
+  configured state. The rule now names `restore` and, because markdownlint parses
+  these HTML comments everywhere - inline code and fenced blocks included -
+  spells the marker names in prose instead of writing out a full comment that
+  would act as a live marker mid-document.
+
+### Removed
+
+- All three `markdownlint-disable MD013` blocks (`oradba/README.md`,
+  `references/oradba-brand.md` x2). Each wrapped a table only; with
+  `MD013 tables: false` and `MD060` off they are redundant. The repo now lints
+  clean with zero suppressions.
+- 14 em-dashes replaced with hyphen-minus across `references/oradba-brand.md`,
+  `oradba/README.md`, and `oradba/excalidraw-palette.md`. The style guide
+  requires "hyphen-minus only, never em-dash" two lines above where it broke its
+  own rule. No occurrence was a quotation or a proper name, so none were kept.
+
 ## [2.1.0] - 2026-08-12
 
 ### Changed

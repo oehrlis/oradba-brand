@@ -12,9 +12,12 @@ help: ## Show this help
 	  awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 .PHONY: lint
-lint: ## Lint markdown
-	@command -v markdownlint >/dev/null 2>&1 && markdownlint '**/*.md' || \
-	  echo "markdownlint not installed - skipping"
+lint: ## Lint markdown (fails on findings)
+	@if ! command -v markdownlint >/dev/null 2>&1; then \
+	  echo "ERROR: markdownlint not found - nothing was checked. Install: npm install -g markdownlint-cli" >&2; \
+	  exit 1; \
+	fi
+	markdownlint --config .markdownlint.json '**/*.md'
 
 .PHONY: tag
 tag: ## Create and push the release tag vX.Y.Z (needs clean tree)

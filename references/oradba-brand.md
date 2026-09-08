@@ -1,6 +1,6 @@
 # OraDBA Brand & Style Guide
 
-Working reference for oradba.ch — colors, typography, OG images, tone, and
+Working reference for oradba.ch - colors, typography, OG images, tone, and
 content conventions. Use as `@`-include in CLAUDE.md or as context for any
 project that produces content for oradba.ch.
 
@@ -39,14 +39,14 @@ Used only in `generate-og-images.py` for rendered preview images:
 | `#FFFFFF`  | `#3D6B8A`   | OK         |
 | `#000000`  | `#A8C8D8`   | OK         |
 | `#000000`  | `#F0F5F8`   | OK         |
-| `#FFFFFF`  | `#A8C8D8`   | Avoid — too low contrast |
+| `#FFFFFF`  | `#A8C8D8`   | Avoid - too low contrast |
 
 ---
 
 ## 2. CSS Variables (MkDocs Material)
 
 Applied via `docs/stylesheets/extra.css`. Theme palette is set to `primary: custom` /
-`accent: custom` in `mkdocs.yml` — these CSS variables are the single definition point.
+`accent: custom` in `mkdocs.yml` - these CSS variables are the single definition point.
 
 ```css
 /* Light mode */
@@ -67,7 +67,7 @@ Applied via `docs/stylesheets/extra.css`. Theme palette is set to `primary: cust
   --md-default-bg-color:        #1A2D3F;
 }
 
-/* Header — always dark slate blue */
+/* Header - always dark slate blue */
 .md-header {
   background-color: #1E3446;
 }
@@ -81,8 +81,6 @@ Fonts differ per output medium (each uses what is natively available), but the
 rules are the same everywhere: **one sans-serif family per medium, monospace only
 for code / terminal, never a serif face** (Stefan, 2026-08-06).
 
-<!-- markdownlint-disable MD013 -->
-
 | Medium | Body / heading font | Code / mono | Notes |
 |--------|---------------------|-------------|-------|
 | MkDocs site | Roboto | Roboto Mono | Material default, Google Fonts |
@@ -90,8 +88,6 @@ for code / terminal, never a serif face** (Stefan, 2026-08-06).
 | PPTX template | Open Sans | Consolas / Courier New | `templates/oradba.pptx` (13 layouts) |
 | Pandoc PDF / DOCX | template default | template default | `templates/oradba.docx`, `oradba.tex` |
 | OG images | Arial Bold | - | macOS system font (Pillow rendering) |
-
-<!-- markdownlint-enable MD013 -->
 
 Rules that hold across all media:
 
@@ -118,7 +114,6 @@ For HTML/reveal.js presentations the full type scale + component tokens live in 
 
 ### Brand Logo Files (`shared/brand/oradba/assets/logo/`)
 
-<!-- markdownlint-disable MD013 -->
 | File                      | Size      | Format | Use                                          |
 |---------------------------|-----------|--------|----------------------------------------------|
 | `oradba-logo.svg`         | SVG       | SVG    | Master logo, color, with dark bg - prominent placement on dark |
@@ -135,7 +130,6 @@ For HTML/reveal.js presentations the full type scale + component tokens live in 
 | `kb-logo-brain-db.svg`    | SVG       | SVG    | KB logo variant - brain over DB cylinder     |
 | `kb-logo-neural-hub.svg`  | SVG       | SVG    | KB logo variant - neural hub motif           |
 | `kb-logo-180.png`         | 180×180   | PNG    | kb.oradba.ch iOS Homescreen (apple-touch-icon) |
-<!-- markdownlint-enable -->
 
 > **White vs color logo:** `oradba-logo-white.svg` is a monochrome white silhouette;
 > on dark backgrounds its internal detail collapses to a flat white shape. Use it only
@@ -180,7 +174,7 @@ re-run the PIL snippet in the brand session.
 ]
 ```
 
-Logo appearance: dark slate blue background (`#1E3446`) with ice-blue icon — keep
+Logo appearance: dark slate blue background (`#1E3446`) with ice-blue icon - keep
 the dark bg visible whenever the logo is embedded (do not crop to icon-only on
 light backgrounds without padding).
 
@@ -289,11 +283,11 @@ ORADBA_PALETTE = {
 
 ## 8. Tone & Voice
 
-- **Audience:** Oracle practitioners (DBAs, security architects, OCI engineers) — DACH/EMEA + global Oracle community.
+- **Audience:** Oracle practitioners (DBAs, security architects, OCI engineers) - DACH/EMEA + global Oracle community.
 - **Language:** English only for all published content.
 - **Tone:** Direct, technical, evidence-based. No marketing clichés.
 - **Avoid:** "renowned", "passion for", "world-class", "thought leader", "sought-after".
-- **Evidence over claims:** cite versions, SQL output, benchmark numbers — not adjectives.
+- **Evidence over claims:** cite versions, SQL output, benchmark numbers - not adjectives.
 - **Post length:** deep technical (1500-4000 words), never thin filler.
 
 ---
@@ -303,9 +297,9 @@ ORADBA_PALETTE = {
 ### Blog Post
 
 ```text
-# Title (H1 — matches frontmatter title)
+# Title (H1 - matches frontmatter title)
 
-Short lead paragraph — 1-3 sentences, states the problem or finding.
+Short lead paragraph - 1-3 sentences, states the problem or finding.
 
 <!-- more -->
 
@@ -343,12 +337,18 @@ Short lead paragraph — 1-3 sentences, states the problem or finding.
 ## 10. Markdown Conventions
 
 - Line length: max 120 characters (`.markdownlint.json` config)
-- Code blocks: always specify language — `bash`, `sql`, `hcl`, `yaml`, `python`
-- Tables: wrap long tables with `<!-- markdownlint-disable MD013 MD060 -->` / `<!-- markdownlint-enable -->`
+- Code blocks: always specify language - `bash`, `sql`, `hcl`, `yaml`, `python`
+- Tables: MD013 is configured with `tables: false` and MD060 is off, so long
+  tables need no markers. If a block ever does need suppressing, open it with a
+  `markdownlint-disable` HTML comment naming the rules and close it with
+  `markdownlint-restore` - never with `enable`, which switches on rules the
+  config deliberately disables. Write the bare names in prose: markdownlint
+  parses these comments everywhere, inline code and fenced blocks included, so a
+  spelled-out example is a live marker.
 - Typography: hyphen-minus ` - ` only, never em-dash or en-dash in prose
-- TODOs: always `<!-- TODO: text -->` HTML comments — never blockquotes or admonitions
+- TODOs: always `<!-- TODO: text -->` HTML comments - never blockquotes or admonitions
 - First line: must be a top-level H1 heading (MD041)
-- Internal editorial hints: HTML comments only — they are stripped at build time
+- Internal editorial hints: HTML comments only - they are stripped at build time
 
 ---
 
