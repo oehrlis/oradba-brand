@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `make tag` now pushes the commit and the new tag by explicit name (`git push
+  origin <branch>` and `git push origin v$(VERSION)`). The old target only created
+  the tag locally and printed a manual push command. Push is skipped when
+  `NO_PUSH=1` is set; in that case the target prints the two commands needed to
+  complete the push. Explicit name is used instead of `--tags` or `--follow-tags`
+  to avoid pushing the 4 purged-history local tags (v0.2.0, v0.13.0, v0.19.1,
+  v0.19.3) that must never reach the remote.
+
 ## [2.2.0] - 2026-09-08
 
 ### Added
