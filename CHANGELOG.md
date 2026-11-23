@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- PDF template: tables, captions and code blocks (decision D12, ai-toolkit doc templates). Table text is
+  `\footnotesize` with a 4 pt column gap and no hyphenation, so header words stay whole instead of breaking after
+  one letter. Table captions are small, label bold, colon separator, always above the table. Code blocks (highlighted
+  and plain `verbatim`) wrap long lines (fvextra is now loaded unconditionally) and are kept on one page; a block taller
+  than 90 percent of the text height flows instead of being clipped. Without `monofont` the template falls back to
+  DejaVu Sans Mono, then Liberation Mono, instead of the Latin Modern default.
+- DOCX reference docs (`oradba.docx`, `oradba_no_gradient.docx`, `oradba_simple.docx`): layout styles aligned with the
+  PDF. Body paragraphs 0/6 pt, list and table cell paragraphs (`Compact`) 0/2 pt, table text 9 pt with bold header row
+  that does not wrap and thin rules, `Caption` and `Table Caption` 10 pt grey and not italic (table caption above, kept
+  with the table), new `Source Code` style (light grey block, 9 pt, brand monospace, lines kept together). Written by
+  `tools/docx_layout_styles.py` in the private `accenture-brand` repo; the generated output is committed here.
+
 - `make tag` now pushes the commit and the new tag by explicit name (`git push
   origin <branch>` and `git push origin v$(VERSION)`). The old target only created
   the tag locally and printed a manual push command. Push is skipped when
