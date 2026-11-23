@@ -198,6 +198,11 @@ $if(sansfont)$
 $endif$
 $if(monofont)$
   \setmonofont[$for(monofontoptions)$$monofontoptions$$sep$,$endfor$]{$monofont$}
+$else$
+  % Brand monospace (code only): first installed of DejaVu Sans Mono, Liberation Mono.
+  % Same chain in oradba.tex and accenture.tex - only the text fonts differ per brand.
+  \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}{%
+  \IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}[Scale=MatchLowercase]}{}}
 $endif$
 $for(fontfamilies)$
   \newfontfamily{$fontfamilies.name$}[$for(fontfamilies.options)$$fontfamilies.options$$sep$,$endfor$]{$fontfamilies.font$}
@@ -328,7 +333,12 @@ $if(lhs)$
 $endif$
 $if(highlighting-macros)$
 $highlighting-macros$
+$endif$
 
+% Code blocks: wrap long lines and keep a block on one page, for highlighted (Highlighting)
+% and plain (verbatim) blocks alike. fvextra is loaded unconditionally because a build without
+% syntax highlighting emits plain verbatim, which cannot wrap on its own.
+$if(highlighting-macros)$
 % Workaround/bugfix from jannick0.
 % See https://github.com/jgm/pandoc/issues/4302#issuecomment-360669013)
 % or https://github.com/Wandmalfarbe/pandoc-latex-template/issues/2
@@ -338,8 +348,29 @@ $highlighting-macros$
 % pandoc includes fvextra in the default template.
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,fontsize=$if(code-block-font-size)$$code-block-font-size$$else$\small$endif$,commandchars=\\\{\}}
-
 $endif$
+\usepackage{fvextra}
+\usepackage{etoolbox}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,fontsize=$if(code-block-font-size)$$code-block-font-size$$else$\small$endif$}
+% Keep a code block on one page: typeset it into a box first. A block that fits is placed unbroken
+% (TeX moves it to the next page when it does not fit); a block taller than 90% of the text height
+% is released and flows across pages instead of being clipped. fancyvrb's samepage key and the
+% samepage environment do not hold the lines together.
+\newsavebox{\codeblockbox}
+\newcommand{\codeblockbegin}{\par\setbox\codeblockbox\vbox\bgroup\hsize=\linewidth}
+\newcommand{\codeblockend}{\egroup
+  \ifdim\dimexpr\ht\codeblockbox+\dp\codeblockbox\relax>0.9\textheight
+    \unvbox\codeblockbox
+  \else
+    \usebox{\codeblockbox}%
+  \fi\par}
+\BeforeBeginEnvironment{verbatim}{\codeblockbegin}
+\AfterEndEnvironment{verbatim}{\codeblockend}
+$if(highlighting-macros)$
+\BeforeBeginEnvironment{Shaded}{\codeblockbegin}
+\AfterEndEnvironment{Shaded}{\codeblockend}
+$endif$
+
 $if(tables)$
 \usepackage{longtable,tabularx,booktabs,array,ragged2e}
 \setlength{\extrarowheight}{1pt}
@@ -645,8 +676,9 @@ $endif$
 \definecolor{caption-color}{HTML}{777777}
 $if(beamer)$
 $else$
-\usepackage[font={stretch=1.2}, textfont={color=caption-color}, position=top, skip=4mm, labelfont=bf, singlelinecheck=false, justification=$if(caption-justification)$$caption-justification$$else$raggedright$endif$]{caption}
+\usepackage[font={small,stretch=1.2}, textfont={color=caption-color}, position=top, skip=4mm, labelsep=colon, labelfont=bf, singlelinecheck=false, justification=$if(caption-justification)$$caption-justification$$else$raggedright$endif$]{caption}
 \setcapindent{0em}
+\captionsetup[table]{position=top}  % table captions always above the table
 $endif$
 
 %
@@ -734,6 +766,14 @@ $if(tables)$
 \arrayrulecolor{table-rule-color}     % color of \toprule, \midrule, \bottomrule
 \setlength\heavyrulewidth{0.3ex}      % thickness of \toprule, \bottomrule
 \renewcommand{\arraystretch}{1.3}     % spacing (padding)
+
+% Table text is smaller than body text. No hyphenation in tables: header words stay whole
+% instead of breaking after one letter in a narrow column.
+\AtBeginEnvironment{longtable}{%
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}%
+  \hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+}
 
 $if(table-use-row-colors)$
 % TODO: This doesn't work anymore. I don't know why.
