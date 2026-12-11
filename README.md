@@ -25,9 +25,12 @@ The template generators (which read the private Accenture master) live in the
 private `accenture-brand` repo under `tools/`; this repo ships only the finished
 OraDBA templates.
 
-OraDBA templates use the open-source **Open Sans** typeface, expected to be
+OraDBA templates use the open-source **Open Sans** typeface (OFL), expected to be
 present on the build host (e.g. installed in the docker-pandoc image). No fonts
-are bundled here.
+are bundled here. `make fonts` installs the static Open Sans TTFs (pinned
+googlefonts/opensans commit) into `~/Library/Fonts` (Linux: `~/.local/share/fonts`,
+override with `FONT_DIR=`). Use the static faces, not the variable font: the
+PPTX theme names "Open Sans SemiBold", which only the static set provides.
 
 ## How to consume
 

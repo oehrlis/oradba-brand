@@ -20,6 +20,9 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 | `assets/logo/oradba-logo-512.png` | PNG | 512x512 | High-res icon (note: upscaled from 144px - see below) |
 | `assets/logo/oradba-icon-key.svg` | SVG | scalable | Padlock security mark (dark bg) - security topics, footers |
 | `assets/logo/oradba-icon-key-32/64/180/512.png` | PNG | 32-512 | Key icon raster sizes |
+| `assets/logo/oradba-mark.svg` | SVG | scalable | OraDBA mark: the padlock of the key icon, one colour (`#3d6b8a`), no tile, no label - footer mark of `oradba.pptx` |
+| `assets/logo/oradba-mark-white.svg` | SVG | scalable | Same mark in white - divider slides (`Section` / `Salutation` gradient) |
+| `assets/logo/oradba-mark-512.png`, `oradba-mark-white-512.png` | PNG | 429x512 | Mark raster sizes (`rsvg-convert -h 512`), read by the PPTX generator |
 | `assets/logo/kb-logo-brain-nodes.svg` | SVG | scalable | Knowledge Base logo - brain + knowledge-node ring + DB cylinder (prominent, e.g. deck title) |
 | `assets/logo/kb-logo-brain-db.svg` | SVG | scalable | KB logo variant - brain over DB cylinder |
 | `assets/logo/kb-logo-neural-hub.svg` | SVG | scalable | KB logo variant - neural hub motif |
@@ -75,23 +78,33 @@ Full style guide: [`../../references/oradba-brand.md`](../../references/oradba-b
 
 ## Templates (Source of Truth)
 
-All OraDBA brand templates live in `templates/` in this directory.
-Distribute to consumers with `make sync-brand-templates` from the ai-toolkit root.
+All OraDBA brand templates live in `templates/` in this directory. Consumers read them
+here (submodule, release artefact or the checkout path) - never copy them into another repo.
 
 | File | Format | Use |
 |---|---|---|
-| `templates/oradba.pptx` | PowerPoint | Presentation template (13 layouts, Open Sans, OraDBA gradients) |
+| `templates/oradba.pptx` | PowerPoint | Presentation template: same 16:9 master, 13 layout names and placeholders as the canonical Accenture template, Open Sans, OraDBA gradients, padlock mark, footer `© <year> OraDBA · oradba.ch` |
 | `templates/oradba.docx` | Word/Pandoc | Document template with OraDBA palette |
 | `templates/oradba_no_gradient.docx` | Word/Pandoc | Variant without gradient header |
 | `templates/oradba.tex` | LaTeX/Pandoc | LaTeX template with OraDBA colors |
 | `templates/pandoc_reference.pptx` | PowerPoint/Pandoc | Pandoc style reference (OraDBA palette) |
 
-### Consumer repos (sync targets)
+### oradba.pptx with talk
 
-| Consumer | Path | Makefile target |
-|---|---|---|
-| pandoc_template | `~/Repos/own/oehrlis/pandoc_template/templates/` | `sync-brand-templates-pandoc` |
-| talks | `~/...OneDrive/70_talks/master-slides/oradba/` | `sync-brand-templates-talks` |
+`talk assemble` (ai-toolkit, oradba-pytools >= 0.56.0) builds on this template with
+`brand: oradba` in `talk.yaml` (or `TALK_BRAND=oradba`, or `pptx_template:` pointing here).
+Layouts are picked by name, so recipes, modules and `sec-core report --slides` work
+unchanged on both brands. The template is generated - never edit it by hand:
+
+```bash
+# in the private accenture-brand checkout (reads the canonical Accenture template)
+python3 tools/make_oradba_pptx.py   # writes ../oradba-brand/oradba/templates/oradba.pptx
+```
+
+The output is reproducible (same inputs, same md5); talk lists the md5 of each released
+template as canonical. A new revision therefore needs a matching md5 in
+`ai-toolkit/pytools/src/oradba_talk/brands.py`. PDF/PNG export and the fit check need the
+static Open Sans TTFs: `make fonts` in this repo.
 
 ---
 

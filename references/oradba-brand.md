@@ -85,7 +85,7 @@ for code / terminal, never a serif face** (Stefan, 2026-08-06).
 |--------|---------------------|-------------|-------|
 | MkDocs site | Roboto | Roboto Mono | Material default, Google Fonts |
 | HTML / reveal.js decks | Helvetica Neue, Helvetica, Arial | SF Mono, Courier New | System sans, no web-font dependency; see `oradba-html-deck` skill |
-| PPTX template | Open Sans | Consolas / Courier New | `templates/oradba.pptx` (13 layouts) |
+| PPTX template | Open Sans (static TTFs, `make fonts`) | Consolas / Courier New | `templates/oradba.pptx` (13 layouts, same names as the Accenture template; `talk` with `brand: oradba`) |
 | Pandoc PDF / DOCX | template default | template default | `templates/oradba.docx`, `oradba.tex` |
 | OG images | Arial Bold | - | macOS system font (Pillow rendering) |
 

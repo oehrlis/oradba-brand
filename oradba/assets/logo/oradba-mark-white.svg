@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="74" viewBox="23 14.25 62 74">
+  <!-- OraDBA mark: the padlock of oradba-icon-key.svg without tile and label,
+       one colour, keyhole cut out. Footer and divider mark of oradba.pptx. -->
+  <defs>
+    <mask id="keyhole">
+      <rect x="0" y="0" width="108" height="108" fill="#fff"/>
+      <circle cx="54" cy="68" r="6.5" fill="#000"/>
+      <rect x="51" y="68" width="6" height="10" rx="2" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M 36 58 L 36 37 A 18 18 0 0 1 72 37 L 72 58"
+        fill="none" stroke="#ffffff" stroke-width="7.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="23" y="54" width="62" height="34" rx="5" fill="#ffffff" mask="url(#keyhole)"/>
+</svg>

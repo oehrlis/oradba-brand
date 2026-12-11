@@ -1,2 +1,9 @@
 dist/
 .DS_Store
+# worknotes: private, not in the public repo (aitk repo worknotes)
+tasks
+CLAUDE.local.md
+.claude/aitk.toml
+.claude/settings.local.json
+prompts/
+.mcp.json

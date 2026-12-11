@@ -19,6 +19,26 @@ lint: ## Lint markdown (fails on findings)
 	fi
 	markdownlint --config .markdownlint.json '**/*.md'
 
+# Open Sans (OFL) is not shipped here - this repo stays font-free. The theme of
+# oradba.pptx names "Open Sans" and "Open Sans SemiBold"; only the static TTFs
+# carry that second family name (the variable font of `brew install --cask
+# font-open-sans` does not, LibreOffice then renders every title in a serif).
+OPENSANS_REF   := 6cbc400d4855abee59d85c4ed871d510399bce7b
+OPENSANS_URL   := https://raw.githubusercontent.com/googlefonts/opensans/$(OPENSANS_REF)/fonts/ttf
+OPENSANS_FACES := Regular Italic Light LightItalic SemiBold SemiBoldItalic Bold BoldItalic
+FONT_DIR       ?= $(if $(filter Darwin,$(shell uname -s)),$(HOME)/Library/Fonts,$(HOME)/.local/share/fonts)
+
+.PHONY: fonts
+fonts: ## Install the static Open Sans TTFs (OFL, googlefonts/opensans) into FONT_DIR
+	@mkdir -p "$(FONT_DIR)"
+	@for f in $(OPENSANS_FACES); do \
+	  dst="$(FONT_DIR)/OpenSans-$$f.ttf"; \
+	  if [ -f "$$dst" ]; then echo "present: $$dst"; continue; fi; \
+	  curl -fsSL "$(OPENSANS_URL)/OpenSans-$$f.ttf" -o "$$dst.part" \
+	    && mv "$$dst.part" "$$dst" && echo "installed: $$dst" \
+	    || { rm -f "$$dst.part"; echo "ERROR: download failed: OpenSans-$$f.ttf" >&2; exit 1; }; \
+	done
+
 .PHONY: tag
 tag: ## Create and push the release tag vX.Y.Z; NO_PUSH=1 to keep local
 	@git diff --quiet || { echo "ERROR: working tree not clean" >&2; exit 1; }

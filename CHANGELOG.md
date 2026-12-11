@@ -7,8 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-11
+
+### Added
+
+- `oradba/assets/logo/oradba-mark.svg` and `oradba-mark-white.svg` (plus 512 px PNGs): the padlock of the key icon as
+  a one-colour mark without tile and label - the footer and divider mark of `oradba.pptx`.
+- `make fonts`: installs the static Open Sans TTFs (OFL, googlefonts/opensans, pinned commit) into `~/Library/Fonts`
+  (Linux `~/.local/share/fonts`, `FONT_DIR=` to override). The repo stays font-free. The variable font is not enough:
+  the PPTX theme names "Open Sans SemiBold", which only the static set has; LibreOffice rendered every title in a
+  serif without it.
+
 ### Changed
 
+- `oradba.pptx` regenerated from the canonical Accenture template (md5 `63c8fdad...`) by the reworked
+  `accenture-brand/tools/make_oradba_pptx.py`, so it can be used 1:1 like the Accenture template - with `talk`
+  (`brand: oradba`, oradba-pytools 0.56.0) and `sec-core report --slides --theme oradba`. The 13 layout names,
+  placeholders and 16:9 size are unchanged. Footer: the Accenture ">" mark (master, `Section: gradient`,
+  `Salutation: gradient`) is replaced by the OraDBA padlock mark, the bare "Copyright" placeholder text now reads
+  `© 2026 OraDBA · oradba.ch`. Cover logo from the 512 px PNG (was 192 px), shape names, theme name, document
+  properties and thumbnail (was the purple Accenture one) are OraDBA, Graphik panose hints are gone. The file is
+  reproducible: same inputs, same md5 (`f28e97df48fb948293a45f30852500a6`) - talk lists it as canonical.
+- `oradba/README.md`, `README.md`, `references/oradba-brand.md`, `CLAUDE.md`: how `oradba.pptx` is generated and used
+  with talk, `make fonts`.
 - PDF template: tables, captions and code blocks (decision D12, ai-toolkit doc templates). Table text is
   `\footnotesize` with a 4 pt column gap and no hyphenation, so header words stay whole instead of breaking after
   one letter. Table captions are small, label bold, colon separator, always above the table. Code blocks (highlighted
@@ -28,6 +49,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   complete the push. Explicit name is used instead of `--tags` or `--follow-tags`
   to avoid pushing the 4 purged-history local tags (v0.2.0, v0.13.0, v0.19.1,
   v0.19.3) that must never reach the remote.
+
+### Removed
+
+- `ppt/authors.xml` in `oradba.pptx`: comment-author list inherited from the Accenture master (names and mail
+  addresses of people outside this project, no comment referenced it). The generator now drops it and aborts on any
+  Accenture, Graphik or purple remnant before it writes the file.
+- `tasks/` is no longer tracked (working notes are kept outside this public repo, now gitignored together with
+  `CLAUDE.local.md`, `.claude/aitk.toml`, `prompts/`, `.mcp.json`). Last tracked content:
+  `git show 2ae8dcb:tasks/state-2026-09-08.md`.
 
 ## [2.2.0] - 2026-09-08
 
