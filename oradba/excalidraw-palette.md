@@ -63,3 +63,11 @@ classDef warning   fill:#EF6C00,stroke:#000000,color:#FFFFFF,font-weight:bold
 classDef critical  fill:#C62828,stroke:#000000,color:#FFFFFF,font-weight:bold
 classDef muted     fill:#A0B9C8,stroke:#3D6B8A,color:#FFFFFF
 ```
+
+## Library file
+
+`oradba/oradba.excalidrawlib` holds the combinations above as ready-made library items. Import: in Excalidraw open
+the Library panel, choose Open, and pick the file. Every box carries a bound, centred label (Excalifont, 20 px).
+
+Items: Primary box, Secondary box, Callout / note, Success state, Warning state, Critical state, Dark header,
+Muted / inactive box (dashed, Muted stroke), Arrow / connector.

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `oradba/oradba.excalidrawlib`: Excalidraw library with the palette element combinations (primary, secondary,
+  callout, success, warning, critical, dark header, muted box, arrow); import described in
+  `oradba/excalidraw-palette.md`.
+
 ## [2.3.0] - 2026-12-11
 
 ### Added
